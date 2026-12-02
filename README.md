@@ -1,6 +1,7 @@
 # Email Deliverability, SPF/DKIM/DMARC & SSL Checker (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-email-deliverability-dmarc-ssl-mcp-qnuk9u)](https://m8ven.ai/mcp/caliberfoundry/email-deliverability-dmarc-ssl-mcp?s=readme)
+[![caliberfoundry/email-deliverability-dmarc-ssl-mcp MCP server](https://glama.ai/mcp/servers/caliberfoundry/email-deliverability-dmarc-ssl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/email-deliverability-dmarc-ssl-mcp)
 
 Email Deliverability Checker, DMARC/SPF/DKIM DNS Auditor & Live TLS Certificate Monitor. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
