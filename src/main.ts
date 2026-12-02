@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import { Actor, log } from 'apify';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { auditEmailDeliverability } from './auditor.js';
 import { createEmailAuthMcpServer } from './mcpServer.js';
@@ -33,7 +34,8 @@ export async function startStandbyEmailAuthMcpServer(options?: {
   port?: number;
   chargeFn?: (requestId?: string) => Promise<{ allowed: boolean; reason?: string }>;
 }): Promise<{ httpServer: http.Server; port: number; close: () => Promise<void> }> {
-  const targetPort = options?.port ?? (Actor.config.get('standbyPort') || 8080);
+  const envPort = Number(process.env.PORT || process.env.ACTOR_WEB_SERVER_PORT || 0) || undefined;
+  const targetPort = options?.port ?? envPort ?? (Actor.config.get('standbyPort') || 8080);
   const chargeFn =
     options?.chargeFn ??
     (async (requestId?: string) => {
@@ -161,22 +163,72 @@ export async function runBatchEmailAuth(rawInput: unknown): Promise<{
   return summary;
 }
 
-const isEntrypoint =
-  typeof process !== 'undefined' &&
-  Array.isArray(process.argv) &&
-  process.argv[1] &&
-  process.argv[1].endsWith('main.js');
+/**
+ * Starts the local stdio MCP transport (default for Glama, Claude Desktop, Cursor, and self-hosted CLI).
+ */
+export async function startStdioMcpServer(options?: { allowPrivateHosts?: boolean }): Promise<void> {
+  const server = createEmailAuthMcpServer({ allowPrivateHosts: options?.allowPrivateHosts ?? process.env.ALLOW_PRIVATE_FETCH === 'true' });
+  const transport = new StdioServerTransport();
+  const shutdown = async () => {
+    try { await transport.close(); } catch {}
+    try { await server.close(); } catch {}
+    process.exit(0);
+  };
+  process.once('SIGINT', () => void shutdown());
+  process.once('SIGTERM', () => void shutdown());
+  await server.connect(transport);
+}
 
-if (isEntrypoint) {
-  await Actor.init();
-  const isStandby = process.env.APIFY_META_ORIGIN === 'STANDBY' || process.env.MCP_STANDBY_MODE === 'true';
-  if (isStandby) {
+async function main(): Promise<void> {
+  const isExplicitStdio = process.argv.includes('--stdio') || process.env.MCP_TRANSPORT === 'stdio';
+  const isExplicitHttp =
+    process.argv.includes('--http') ||
+    process.env.APIFY_META_ORIGIN === 'STANDBY' ||
+    process.env.MCP_STANDBY_MODE === 'true' ||
+    process.env.MCP_TRANSPORT === 'http';
+  const isApifyBatch =
+    process.argv.includes('--batch') ||
+    process.env.APIFY_IS_AT_HOME === '1' ||
+    Boolean(process.env.APIFY_ACTOR_RUN_ID);
+
+  const useStdio = isExplicitStdio || (!isExplicitHttp && !isApifyBatch);
+  if (useStdio) {
+    await startStdioMcpServer();
+    return;
+  }
+
+  const inApifyCloud = process.env.APIFY_IS_AT_HOME === '1' || process.env.APIFY_META_ORIGIN === 'STANDBY';
+  if (inApifyCloud || isApifyBatch) {
+    await Actor.init();
+  }
+
+  if (isExplicitHttp) {
     const standby = await startStandbyEmailAuthMcpServer();
-    log.info('Email Deliverability Standby MCP Server listening', { port: standby.port, path: '/mcp' });
-  } else {
-    const input = await Actor.getInput();
-    const summary = await runBatchEmailAuth(input ?? {});
-    log.info('Email Deliverability Batch run finished', summary);
+    log.info('Standby Streamable HTTP MCP server listening', { port: standby.port, path: '/mcp' });
+    const shutdown = async () => {
+      await standby.close();
+      if (inApifyCloud) await Actor.exit();
+    };
+    process.once('SIGINT', () => void shutdown());
+    process.once('SIGTERM', () => void shutdown());
+    return;
+  }
+
+  try {
+    const rawInput = await Actor.getInput();
+    const summary = await runBatchEmailAuth(rawInput ?? {});
+    log.info('Batch run finished', summary);
+  } finally {
     await Actor.exit();
   }
+}
+
+const isEntrypoint = Boolean(
+  process.argv[1] && (process.argv[1].endsWith('main.js') || process.argv[1].endsWith('main.ts'))
+);
+if (isEntrypoint) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }

@@ -76,3 +76,25 @@ Zero monthly rental and zero actor start fee:
 - **Does it send test emails or probe SMTP port 25?** No. All checks are non-intrusive DNS TXT/MX/CAA lookups plus optional port-443 TLS handshake.
 - **Local CLI Skill ($19.00 on Agensi):** [https://www.agensi.io/skills/email-deliverability-dmarc-spf-ssl-auditor](https://www.agensi.io/skills/email-deliverability-dmarc-spf-ssl-auditor)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "email-deliverability-dmarc-ssl-mcp": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/email-deliverability-dmarc-ssl-mcp .
+docker run -i --rm caliberfoundry/email-deliverability-dmarc-ssl-mcp
+```
