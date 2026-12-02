@@ -1,0 +1,14 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "minimalMaxTotalChargeUsd": 0.01,
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "domain-audited": {
+        "eventTitle": "Domain Email Deliverability & SSL Audited",
+        "eventDescription": "Charged once per domain audited across MX, SPF, DMARC, DKIM selectors, BIMI, CAA, and live TLS certificate.",
+        "eventPriceUsd": 0.005,
+        "isPrimary": true
+      }
+    }
+  }
+}

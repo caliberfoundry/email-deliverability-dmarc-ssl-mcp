@@ -1,0 +1,21 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Technical SEO & GEO Auditor Key-Value Store",
+  "description": "Stores batch SEO & AI-Search audit summary.",
+  "collections": {
+    "summary": {
+      "title": "Run Summary",
+      "description": "Batch audit summary.",
+      "key": "SUMMARY",
+      "contentTypes": ["application/json"],
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "audited": { "type": "integer" },
+          "stoppedByBudget": { "type": "boolean" }
+        },
+        "required": ["audited", "stoppedByBudget"]
+      }
+    }
+  }
+}

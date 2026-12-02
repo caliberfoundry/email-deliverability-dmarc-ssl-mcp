@@ -1,0 +1,29 @@
+{
+  "name": "@caliberfoundry/apify-email-deliverability-dmarc-ssl-mcp",
+  "version": "1.0.0",
+  "description": "Apify Store Server Actor & Batch Actor: audits domain email deliverability (MX, SPF, DMARC, DKIM selectors, BIMI, CAA) and live port-443 TLS certificates via pure Node DNS+TLS with Standby /mcp support.",
+  "type": "module",
+  "main": "dist/src/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/src/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "author": "Caliber Foundry <engineering@caliberfoundry.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "apify": "^3.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

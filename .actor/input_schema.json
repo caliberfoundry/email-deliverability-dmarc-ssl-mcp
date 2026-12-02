@@ -1,0 +1,37 @@
+{
+  "title": "Email Deliverability, DMARC & SSL Checker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or URLs to Audit",
+      "type": "array",
+      "description": "List of public domain names or URLs to audit for MX, SPF, DMARC, DKIM, CAA, BIMI, and TLS (e.g. [\"caliberfoundry.com\", \"stripe.com\"]).",
+      "editor": "stringList",
+      "prefill": ["caliberfoundry.com", "stripe.com"],
+      "default": ["caliberfoundry.com"]
+    },
+    "customDkimSelectors": {
+      "title": "Extra DKIM Selectors (Optional)",
+      "type": "array",
+      "description": "Additional DKIM selector names to probe alongside built-in defaults (google, selector1, selector2, k1, resend, default, dkim, mail).",
+      "editor": "stringList",
+      "default": []
+    },
+    "checkTls": {
+      "title": "Check Live Port-443 TLS Certificate",
+      "type": "boolean",
+      "description": "Perform live TLS handshake on port 443 to verify certificate issuer and daysRemaining.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "Network Timeout (ms)",
+      "type": "integer",
+      "description": "TLS socket timeout in milliseconds (1000-20000).",
+      "default": 6000,
+      "minimum": 1000,
+      "maximum": 20000
+    }
+  },
+  "required": ["domains"]
+}

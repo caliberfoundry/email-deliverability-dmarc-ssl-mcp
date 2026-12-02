@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "email-deliverability-dmarc-ssl-mcp",
+  "title": "Email Deliverability, SPF/DKIM/DMARC & SSL Checker (MCP)",
+  "description": "Check domain MX providers, SPF syntax, DMARC enforcement (p=reject/quarantine), DKIM selectors, BIMI, CAA, and live TLS certificate expiration using pure Node DNS+TLS. Sub-second checks, SSRF-safe, $0 start fee, Standby /mcp.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./web_server_schema.json",
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  }
+}

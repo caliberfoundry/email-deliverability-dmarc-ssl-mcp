@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Email Auth & SSL Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "deliverabilityScore",
+          "grade",
+          "mailProvider",
+          "mxCount",
+          "spfPolicy",
+          "dmarcPolicy",
+          "dkimSelectorsFound",
+          "tlsValid",
+          "tlsDaysRemaining",
+          "findings"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "deliverabilityScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "mailProvider": { "label": "MX Provider", "format": "text" },
+          "mxCount": { "label": "MX Hosts", "format": "number" },
+          "spfPolicy": { "label": "SPF", "format": "text" },
+          "dmarcPolicy": { "label": "DMARC", "format": "text" },
+          "dkimSelectorsFound": { "label": "DKIM Selectors", "format": "array" },
+          "tlsValid": { "label": "TLS OK", "format": "boolean" },
+          "tlsDaysRemaining": { "label": "TLS Days Left", "format": "number" },
+          "findings": { "label": "Findings", "format": "array" }
+        }
+      }
+    }
+  }
+}

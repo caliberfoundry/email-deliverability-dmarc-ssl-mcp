@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.caliberfoundry/email-deliverability-dmarc-ssl-mcp",
+  "title": "Email Deliverability, DMARC/SPF & SSL Checker",
+  "description": "Audit domain MX, SPF, DMARC, DKIM selectors, BIMI, CAA & live TLS certificates via DNS+TLS.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/caliberfoundry/email-deliverability-dmarc-ssl-mcp",
+  "repository": {
+    "url": "https://github.com/caliberfoundry/email-deliverability-dmarc-ssl-mcp",
+    "source": "github",
+    "id": "1481042254"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--email-deliverability-dmarc-ssl-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token prefixed with Bearer (e.g. Bearer apify_api_...)",
+          "value": "Bearer {apify_api_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_api_token": {
+              "description": "Your Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

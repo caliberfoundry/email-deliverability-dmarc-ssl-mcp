@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Email Deliverability & SSL Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Domain Deliverability & SSL Audits",
+      "description": "MX provider, SPF, DMARC, DKIM selectors, BIMI, CAA, live TLS certificate info, 0-100 deliverability score, and findings per domain.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "description": "Average deliverability score, DMARC enforcement rate, and domain error counts.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/SUMMARY"
+    }
+  }
+}

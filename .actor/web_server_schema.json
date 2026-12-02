@@ -1,0 +1,64 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Email Deliverability, DMARC/SPF & SSL Checker MCP Server",
+    "version": "1.0.0",
+    "description": "Standby Streamable HTTP MCP endpoint (/mcp) and health probe (/healthz) exposing audit_email_deliverability and check_domain_ssl_dns."
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Health check for Standby MCP server",
+        "responses": {
+          "200": {
+            "description": "Server is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string" },
+                    "mode": { "type": "string" }
+                  },
+                  "required": ["status", "mode"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "MCP Streamable HTTP JSON-RPC endpoint",
+        "description": "Exposes audit_email_deliverability and check_domain_ssl_dns over Streamable HTTP JSON-RPC 2.0.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "type": "string" },
+                  "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }] },
+                  "method": { "type": "string" },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 MCP response",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
