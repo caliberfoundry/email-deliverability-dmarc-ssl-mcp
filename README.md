@@ -1,5 +1,7 @@
 # Email Deliverability, SPF/DKIM/DMARC & SSL Checker (MCP)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-email-deliverability-dmarc-ssl-mcp-qnuk9u)](https://m8ven.ai/mcp/caliberfoundry/email-deliverability-dmarc-ssl-mcp?s=readme)
+
 Email Deliverability Checker, DMARC/SPF/DKIM DNS Auditor & Live TLS Certificate Monitor. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
 ---
@@ -71,5 +73,5 @@ Zero monthly rental and zero actor start fee:
 
 - **Which DKIM selectors are checked automatically?** `google`, `selector1`, `selector2`, `k1`, `resend`, `default`, `dkim`, and `mail` plus any `customDkimSelectors`.
 - **Does it send test emails or probe SMTP port 25?** No. All checks are non-intrusive DNS TXT/MX/CAA lookups plus optional port-443 TLS handshake.
-- **Local CLI Skill ($19.00 on Agensi):** Available via `https://www.agensi.io/creators/caliberfoundry`
+- **Local CLI Skill ($19.00 on Agensi):** [https://www.agensi.io/skills/email-deliverability-dmarc-spf-ssl-auditor](https://www.agensi.io/skills/email-deliverability-dmarc-spf-ssl-auditor)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
